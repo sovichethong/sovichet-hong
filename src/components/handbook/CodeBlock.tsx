@@ -24,7 +24,7 @@ export default function CodeBlock({ label, lines }: NonNullable<HandbookEntry["c
   return (
     <figure className="rounded-[var(--radius-card)] bg-graphite text-graphite-ink overflow-hidden break-inside-avoid">
       <figcaption className="pl-5 pr-3 py-2.5 bg-graphite-2 flex items-center justify-between gap-3">
-        <span className="font-mono text-[13px] text-graphite-ink-2">{label}</span>
+        <span className="min-w-0 font-mono text-[13px] text-graphite-ink-2 [overflow-wrap:anywhere]">{label}</span>
         <CopyButton text={lines.join("\n")} />
       </figcaption>
       {/* Focusable so keyboard users can scroll long lines. */}
