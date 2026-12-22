@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 // Code symbols ordered from light to dark; index 0 is blank.
-export const GLYPH_RAMP = " ·:;-=+<>{}#";
+const GLYPH_RAMP = " ·:;-=+<>{}#";
 
-const CIPHER = "0123456789abcdef";
+export const CIPHER = "0123456789abcdef";
 const HOLD_MS = 5500;
 const MORPH_MS = 1300;
 
@@ -20,7 +20,7 @@ const box = (x: number, y: number, z: number, w: number, h: number, d: number) =
 };
 
 /** Repeatable random number from 0 to 1 for a position. */
-const noise = (x: number, y: number) => {
+export const noise = (x: number, y: number) => {
   const n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
   return n - Math.floor(n);
 };

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import ExportCvButton from "@/components/ExportCvButton";
-import AsciiWordmark from "@/components/motion/AsciiWordmark";
 import { PROFILE } from "@/data/portfolio";
 
 const LINKS = [
@@ -45,12 +44,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <AsciiWordmark
-          text="200 OK"
-          className="mt-12 sm:mt-16 w-full max-w-[22rem] aspect-[4.4] block pointer-events-none select-none"
-        />
-
-        <div className="mt-8 sm:mt-10 pt-5 border-t border-rule flex flex-wrap justify-between gap-x-6 gap-y-1 font-sans text-sm text-muted">
+        <div className="mt-12 sm:mt-16 pt-5 border-t border-rule flex flex-wrap justify-between gap-x-6 gap-y-1 font-sans text-sm text-muted">
           <p>
             © {new Date().getFullYear()} {PROFILE.name}
           </p>

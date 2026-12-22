@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import GlyphShapes from "@/components/motion/GlyphShapes";
+import HoverCipher from "@/components/motion/HoverCipher";
 import { PROFILE } from "@/data/portfolio";
 
 function scrollToId(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
@@ -19,6 +20,7 @@ const STATS = [
 export default function HeroSection() {
   return (
     <section className="hero-grid relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24 border-b border-rule bg-paper">
+      <HoverCipher />
       <div className="relative z-10 max-w-[76rem] mx-auto w-full px-5 sm:px-8">
         <div className="max-w-2xl">
           <h1 className="font-display text-[52px] sm:text-7xl lg:text-[84px] font-normal leading-[0.98] text-ink mb-6">
