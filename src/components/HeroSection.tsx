@@ -20,7 +20,6 @@ export default function HeroSection() {
   return (
     <section className="hero-grid relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24 border-b border-rule bg-paper">
       <div className="relative z-10 max-w-[76rem] mx-auto w-full px-5 sm:px-8">
-        <GlyphShapes className="hidden lg:block absolute right-8 -top-[56px] w-[34%] xl:w-[36%] h-[340px] pointer-events-none select-none" />
         <div className="max-w-2xl">
           <h1 className="font-display text-[52px] sm:text-7xl lg:text-[84px] font-normal leading-[0.98] text-ink mb-6">
             {PROFILE.name}
@@ -55,7 +54,9 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="mt-14 sm:mt-16 liquid-glass-strong rounded-[12px] px-6 py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 tabular-nums">
+        <GlyphShapes className="block mt-2 lg:mt-0 mx-auto w-full max-w-sm h-[230px] lg:absolute lg:right-8 lg:-top-[56px] lg:w-[34%] xl:w-[36%] lg:max-w-none lg:h-[340px] pointer-events-none select-none" />
+
+        <div className="mt-6 lg:mt-16 liquid-glass-strong rounded-[12px] px-6 py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 tabular-nums">
           {STATS.map((s, idx) => (
             <div
               key={s.label}

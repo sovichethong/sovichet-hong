@@ -46,8 +46,8 @@ export default function Footer() {
         </div>
 
         <AsciiWordmark
-          text="Secure by design"
-          className="mt-12 sm:mt-16 w-full max-w-2xl aspect-[7.4] block pointer-events-none select-none"
+          text="200 OK"
+          className="mt-12 sm:mt-16 w-full max-w-[22rem] aspect-[4.4] block pointer-events-none select-none"
         />
 
         <div className="mt-8 sm:mt-10 pt-5 border-t border-rule flex flex-wrap justify-between gap-x-6 gap-y-1 font-sans text-sm text-muted">

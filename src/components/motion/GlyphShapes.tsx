@@ -4,8 +4,6 @@ import { useEffect, useRef } from "react";
 
 // Code symbols ordered from light to dark; index 0 is blank.
 export const GLYPH_RAMP = " ·:;-=+<>{}#";
-const CELL_W = 5.5;
-const CELL_H = 8.5;
 
 const CIPHER = "0123456789abcdef";
 const HOLD_MS = 5500;
@@ -121,7 +119,10 @@ export default function GlyphShapes({ className }: { className?: string }) {
     const draw = (ms: number) => {
       ctx.clearRect(0, 0, width, height);
       if (!width || !height) return;
-      ctx.font = `500 9px ${font}`;
+      // About 40 rows of symbols, so the shape keeps its detail when it is small on a phone.
+      const cellH = Math.min(8.5, Math.max(5, height / 40));
+      const cellW = cellH * 0.65;
+      ctx.font = `500 ${cellH + 0.5}px ${font}`;
       ctx.textBaseline = "top";
 
       const step = Math.floor(ms / (HOLD_MS + MORPH_MS));
@@ -156,9 +157,9 @@ export default function GlyphShapes({ className }: { className?: string }) {
       const dy = -sinP;
       const dz = -cosY * cosP;
 
-      for (let py = 0; py < height; py += CELL_H) {
+      for (let py = 0; py < height; py += cellH) {
         const sy = (height / 2 - py) / unit + 0.06;
-        for (let px = 0; px < width; px += CELL_W) {
+        for (let px = 0; px < width; px += cellW) {
           const sx = (px - width / 2) / unit;
           const wy = sy * cosP + sinP * 10;
           const wz = -sy * sinP + cosP * 10;
@@ -260,7 +261,7 @@ export default function GlyphShapes({ className }: { className?: string }) {
     if (reduce) document.fonts?.ready.then(still);
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    // A hidden canvas never intersects, so small screens do no work.
+    // No work while the shape is off screen.
     const io = new IntersectionObserver(([entry]) => {
       stop();
       if (entry.isIntersecting && !reduce) raf = requestAnimationFrame(loop);
