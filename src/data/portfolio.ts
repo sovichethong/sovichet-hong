@@ -11,6 +11,8 @@ export interface RoleEntry {
   title: string;
   dateRange: string;
   bullets: string[];
+  /** Longer version for the resume PDF. The site shows `bullets`. */
+  resumeBullets: string[];
   tags: string[];
 }
 
@@ -63,7 +65,7 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/sovichet-hong/",
   linkedinHandle: "linkedin.com/in/sovichet-hong",
   cvSummary:
-    "Senior Backend Developer at Wing Bank with 7+ years building backend services. Specialized in Java and Spring Boot microservices, REST APIs, and authentication (OAuth2, JWT, WSO2).",
+    "Senior Backend Developer at Wing Bank with 7+ years building backend services. Builds secure APIs for mobile banking and POS systems. Specialized in Java and Spring Boot microservices, authentication (OAuth2, JWT, digital signatures, WSO2), and payment integration with Bakong and KHQR.",
   heroSummary:
     "Senior Backend Developer at Wing Bank designing reliable APIs and microservices.",
   aboutStatement: "I build backend systems designed for reliability and trust.",
@@ -164,6 +166,16 @@ export const EXPERIENCES: CompanyEntry[] = [
           "Write technical documentation and diagrams, and lead code reviews",
           "Support integration, testing, and production releases",
         ],
+        resumeBullets: [
+          "Developed microservice APIs for digital mobile banking with Java and Spring Boot",
+          "Secured mobile banking transactions with JWT and digital signatures",
+          "Integrated sign-in with WSO2 Identity Server and WSO2 API Manager",
+          "Customized WSO2 Identity Server login flows to meet business security requirements",
+          "Contributed to the SMS gateway service that sends one-time verification codes",
+          "Supported new banking projects, including secure payments and partner integrations",
+          "Produced sequence and workflow diagrams to align developers and stakeholders",
+          "Reviewed code for quality and supported teams through integration and rollout",
+        ],
         tags: ["Java", "Spring Boot", "Microservices", "REST API", "API Security"],
       },
       {
@@ -173,6 +185,13 @@ export const EXPERIENCES: CompanyEntry[] = [
           "Built and maintained backend APIs and new features",
           "Investigated production issues and reviewed code before deployment",
           "Wrote API documentation and process flow diagrams",
+        ],
+        resumeBullets: [
+          "Built new features and APIs for digital mobile banking",
+          "Built and maintained Bakong local payments for mobile banking and POS machines",
+          "Worked on KHQR payment services and integrations with banking partners",
+          "Investigated logs and resolved customer issues in production",
+          "Documented each feature's API and process flow, and checked code before deployment",
         ],
         tags: ["Java", "Spring Boot", "REST API", "SQL"],
       },
@@ -191,6 +210,13 @@ export const EXPERIENCES: CompanyEntry[] = [
           "Built new features for the Tech for Green Cities web portal and mobile app, a USAID project",
           "Implemented PostGIS geometry queries with Spring Boot, PostgreSQL, and native JPA queries",
           "Built API endpoints that track user activity across the platform",
+          "Prepared quarterly analysis reports for stakeholders and the project manager",
+        ],
+        resumeBullets: [
+          "Built features for Tech for Green Cities, a USAID web portal and mobile app",
+          "Queried location data by geometry with PostGIS, PostgreSQL, and native JPA queries",
+          "Built API endpoints that track user activity across the platform",
+          "Maintained the project's Spring Boot APIs and coordinated updates with the team",
           "Prepared quarterly analysis reports for stakeholders and the project manager",
         ],
         tags: ["Java", "Spring Boot", "PostgreSQL", "PostGIS", "JPA", "REST API"],
@@ -212,25 +238,45 @@ export const EXPERIENCES: CompanyEntry[] = [
           "Integrated Telegram Bot notifications for operational alerts",
           "Planned tasks and timelines, fixed production bugs, and deployed to Apache Tomcat",
         ],
+        resumeBullets: [
+          "Built APIs for logistics, HRMS, medical records, GPS tracking, and e-commerce, serving web and mobile apps",
+          "Wrote MySQL queries with MyBatis and managed the project databases",
+          "Built and documented an API service for an outsourced team",
+          "Integrated Telegram Bot notifications for operational alerts",
+          "Maintained existing software, and found and fixed bugs",
+          "Set priorities and timelines, and assigned tasks to finish on time",
+          "Configured and deployed applications to Apache Tomcat",
+        ],
         tags: ["Java", "Spring Boot", "MySQL", "MyBatis", "Telegram Bot", "Apache Tomcat"],
       },
     ],
   },
 ];
 
-// Shown only on the exported CV.
+// Shown only on the resume PDF.
+export const PAYMENT_SKILLS: StackLayer = {
+  layer: "Payments",
+  items: ["Bakong", "KHQR", "SMS gateway"],
+};
+
 export const EARLY_EXPERIENCE = [
   {
     title: "API Developer Intern",
     company: "Udaya Technology",
     span: "Oct 2019 to Jan 2020",
-    text: "Built Spring Boot APIs with MySQL and Maven, and practised advanced SQL queries.",
+    bullets: [
+      "Built practice APIs with Spring Boot, MySQL, and Maven",
+      "Practised advanced SQL queries and learned the basics of React",
+    ],
   },
   {
     title: "Web Design Intern",
     company: "Cambodia Scholarship Center",
     span: "Jun 2019 to Oct 2019",
-    text: "Built responsive websites with HTML, CSS, and Bootstrap, and prototyped UI in Figma.",
+    bullets: [
+      "Built responsive websites with HTML, CSS, and Bootstrap",
+      "Designed website graphics in Photoshop and learned UI prototyping in Figma",
+    ],
   },
 ];
 
@@ -241,8 +287,8 @@ export const EDUCATION = [
 ];
 
 export const TRAINING = [
-  { name: "Web application development", provider: "ETEC IT Training Center", span: "2019" },
-  { name: "C and C++ programming", provider: "ANT Technology Training Center", span: "2019" },
+  { name: "Web applications with HTML, CSS, Bootstrap, JavaScript, jQuery, and PHP", provider: "ETEC IT Training Center", span: "Mar 2019 to Jul 2019" },
+  { name: "C and C++ programming", provider: "ANT Technology Training Center", span: "Jan 2019 to Mar 2019" },
 ];
 
 export const PROJECTS: ProjectItem[] = [

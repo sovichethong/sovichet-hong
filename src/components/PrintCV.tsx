@@ -1,13 +1,24 @@
+import { IBM_Plex_Sans_Thai } from "next/font/google";
 import {
   EARLY_EXPERIENCE,
   EDUCATION,
   EXPERIENCES,
+  PAYMENT_SKILLS,
   PROFILE,
   PROJECTS,
   SITE_URL,
   STACK_LAYERS,
   TRAINING,
 } from "@/data/portfolio";
+
+// Same Latin letters as the site's IBM Plex Sans. That one is a variable font, and Chrome
+// writes those to PDF in a form that makes some readers split words ("ba n king").
+const resumeFont = IBM_Plex_Sans_Thai({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  preload: false,
+});
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -19,13 +30,15 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 // Hidden on screen; `npm run cv` prints it to the resume PDF. Run that after changing CV text.
 export default function PrintCV() {
-  const skillGroups = STACK_LAYERS.filter((l) => !l.muted && !l.highlight);
+  const skillGroups = [...STACK_LAYERS.filter((l) => !l.muted && !l.highlight), PAYMENT_SKILLS];
   const pageOneExperiences = EXPERIENCES.slice(0, 3);
   const pageTwoExperiences = EXPERIENCES.slice(3);
   const nameParts = PROFILE.name.split(" ");
 
   return (
-    <article className="print-only-cv font-sans text-ink text-[9.2pt] leading-[1.48]">
+    <article
+      className={`${resumeFont.variable} print-only-cv font-sans text-ink text-[9.2pt] leading-[1.48]`}
+    >
       {/* =====================================================
           PAGE 1: Two-Column Curved Sidebar + Primary Experience
           ===================================================== */}
@@ -41,10 +54,6 @@ export default function PrintCV() {
               </h2>
               <p className="text-[8pt] leading-[1.48] text-ink-2">
                 {PROFILE.cvSummary}
-              </p>
-              <p className="text-[8pt] leading-[1.48] text-ink-2 mt-[1.8mm]">
-                Skilled in technical documentation, troubleshooting, deployments, and code reviews,
-                with a collaborative approach to delivering reliable backend solutions using Git and GitLab.
               </p>
             </section>
 
@@ -138,7 +147,7 @@ export default function PrintCV() {
                         </span>
                       </div>
                       <ul className="list-disc pl-[4.2mm] mt-[1.6mm] space-y-[1.1mm] text-[8.4pt] leading-[1.44] text-ink-2 marker:text-accent-text">
-                        {role.bullets.map((b) => (
+                        {role.resumeBullets.map((b) => (
                           <li key={b}>{b}</li>
                         ))}
                       </ul>
@@ -174,7 +183,7 @@ export default function PrintCV() {
                     </span>
                   </div>
                   <ul className="list-disc pl-[4.2mm] mt-[1.6mm] space-y-[1.1mm] text-[8.45pt] leading-[1.45] text-ink-2 marker:text-accent-text">
-                    {role.bullets.map((b) => (
+                    {role.resumeBullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}
                   </ul>
@@ -196,7 +205,9 @@ export default function PrintCV() {
                   </span>
                 </div>
                 <ul className="list-disc pl-[4.2mm] mt-[1.6mm] space-y-[1.1mm] text-[8.45pt] leading-[1.45] text-ink-2 marker:text-accent-text">
-                  <li>{e.text}</li>
+                  {e.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
                 </ul>
               </div>
             ))}
