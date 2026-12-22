@@ -109,11 +109,12 @@ export default function PrintCV() {
           {/* Right Main Column */}
           <div className="pt-[8mm] pr-[12mm] pb-[10mm] pl-[10mm] flex flex-col gap-[5mm]">
             <header className="pb-[1mm]">
-              <h1 className="font-sans text-[26pt] font-semibold leading-[1.08] tracking-[0.04em] uppercase text-ink">
+              {/* Not an h1: the page already has one, and this copy only shows in print. */}
+              <p className="font-sans text-[26pt] font-semibold leading-[1.08] tracking-[0.04em] uppercase text-ink">
                 {nameParts[0]}
                 <br />
                 {nameParts.slice(1).join(" ")}
-              </h1>
+              </p>
               <p className="mt-[2mm] text-[10.5pt] font-medium text-accent-text">
                 {PROFILE.role}
               </p>
