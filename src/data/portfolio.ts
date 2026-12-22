@@ -67,7 +67,7 @@ export const PROFILE = {
   githubUrl: "https://github.com/sovichethong/sovichet-hong",
   githubHandle: "sovichethong/sovichet-hong",
   cvSummary:
-    "Senior Backend Developer at Wing Bank with 7+ years building backend services. Builds secure APIs for mobile banking and POS systems. Specialized in Java and Spring Boot microservices, authentication (OAuth2, JWT, digital signatures, WSO2), and payment integration with Bakong and KHQR.",
+    "Senior Backend Developer at Wing Bank with 7+ years of backend experience. Designs and builds secure, reliable APIs and microservices with Java and Spring Boot across a wide range of banking projects. Experienced in authentication (OAuth2, JWT, WSO2), system integration, and technical documentation, from design to production support.",
   heroSummary:
     "Senior Backend Developer at Wing Bank designing reliable APIs and microservices.",
   aboutStatement: "I build backend systems designed for reliability and trust.",
@@ -480,7 +480,7 @@ export const STACK_LAYERS: StackLayer[] = [
   {
     layer: "Primary stack",
     highlight: true,
-    items: ["Java", "Spring Boot", "Microservices", "WSO2 Identity Server", "WSO2 API Manager", "PostgreSQL"],
+    items: ["Java", "Spring Boot", "Microservices", "WSO2 Identity Server", "WSO2 API Manager"],
   },
   {
     layer: "Languages and frameworks",
@@ -492,7 +492,7 @@ export const STACK_LAYERS: StackLayer[] = [
   },
   {
     layer: "Databases",
-    items: ["Oracle", "MySQL", "PostGIS"],
+    items: ["PostgreSQL", "Oracle", "MySQL", "PostGIS"],
   },
   {
     layer: "Cloud and delivery",
