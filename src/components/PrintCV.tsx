@@ -3,7 +3,6 @@ import {
   EARLY_EXPERIENCE,
   EDUCATION,
   EXPERIENCES,
-  PAYMENT_SKILLS,
   PROFILE,
   PROJECTS,
   SITE_URL,
@@ -30,7 +29,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 // Hidden on screen; `npm run cv` prints it to the resume PDF. Run that after changing CV text.
 export default function PrintCV() {
-  const skillGroups = [...STACK_LAYERS.filter((l) => !l.muted && !l.highlight), PAYMENT_SKILLS];
+  const skillGroups = STACK_LAYERS.filter((l) => !l.muted);
   const pageOneExperiences = EXPERIENCES.slice(0, 3);
   const pageTwoExperiences = EXPERIENCES.slice(3);
   const nameParts = PROFILE.name.split(" ");

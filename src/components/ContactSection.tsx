@@ -3,6 +3,7 @@ import { PROFILE } from "@/data/portfolio";
 
 const CHANNELS = [
   { label: "LinkedIn", value: PROFILE.linkedinHandle, href: PROFILE.linkedinUrl },
+  { label: "GitHub", value: PROFILE.githubHandle, href: PROFILE.githubUrl },
   { label: "Availability", value: PROFILE.availability, href: null },
   { label: "Location", value: PROFILE.remoteNote, href: null },
 ];

@@ -40,6 +40,9 @@ export default function Footer() {
             >
               LinkedIn
             </a>
+            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+              GitHub
+            </a>
             <ResumeLink className={LINK_CLASS}>Resume</ResumeLink>
           </nav>
         </div>

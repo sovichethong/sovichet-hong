@@ -64,6 +64,8 @@ export const PROFILE = {
   systemsBuilt: "20+",
   linkedinUrl: "https://www.linkedin.com/in/sovichet-hong/",
   linkedinHandle: "linkedin.com/in/sovichet-hong",
+  githubUrl: "https://github.com/sovichethong/sovichet-hong",
+  githubHandle: "sovichethong/sovichet-hong",
   cvSummary:
     "Senior Backend Developer at Wing Bank with 7+ years building backend services. Builds secure APIs for mobile banking and POS systems. Specialized in Java and Spring Boot microservices, authentication (OAuth2, JWT, digital signatures, WSO2), and payment integration with Bakong and KHQR.",
   heroSummary:
@@ -74,7 +76,6 @@ export const PROFILE = {
 };
 
 export const PROFILE_LEDGER = [
-  { label: "Experience", value: "7+ years, 20+ production systems" },
   { label: "Education", value: PROFILE.education },
   { label: "Focus", value: "Microservices, APIs, System Security, AI Research & Coding" },
   { label: "Location", value: PROFILE.location },
@@ -254,11 +255,6 @@ export const EXPERIENCES: CompanyEntry[] = [
 ];
 
 // Shown only on the resume PDF.
-export const PAYMENT_SKILLS: StackLayer = {
-  layer: "Payments",
-  items: ["Bakong", "KHQR", "SMS gateway"],
-};
-
 export const EARLY_EXPERIENCE = [
   {
     title: "API Developer Intern",
@@ -479,23 +475,24 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+// Each skill appears once: the primary stack is not repeated in the groups below it.
 export const STACK_LAYERS: StackLayer[] = [
   {
     layer: "Primary stack",
     highlight: true,
-    items: ["Java", "Spring Boot", "Microservices", "WSO2 IS", "WSO2 APIM", "PostgreSQL"],
+    items: ["Java", "Spring Boot", "Microservices", "WSO2 Identity Server", "WSO2 API Manager", "PostgreSQL"],
   },
   {
     layer: "Languages and frameworks",
-    items: ["Java", "Spring Boot", "Spring Security", "JavaScript", "PHP", "C/C++"],
+    items: ["Python", "Next.js"],
   },
   {
     layer: "Identity and security",
-    items: ["WSO2 Identity Server", "WSO2 API Manager", "OAuth2", "JWT", "Digital Signature"],
+    items: ["OAuth2", "JWT", "Digital Signature"],
   },
   {
     layer: "Databases",
-    items: ["PostgreSQL", "Oracle", "MySQL", "PostGIS"],
+    items: ["Oracle", "MySQL", "PostGIS"],
   },
   {
     layer: "Cloud and delivery",
