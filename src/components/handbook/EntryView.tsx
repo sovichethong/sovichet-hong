@@ -75,7 +75,9 @@ export default function EntryView({ entry }: { entry: HandbookEntry }) {
       )}
 
       <div className="cut-panel mt-8 px-5 py-5 sm:px-6 break-inside-avoid">
-        <h3 className="font-display text-lg font-medium text-ink mb-1.5">How to check it</h3>
+        <h3 className="font-display text-lg font-medium text-ink mb-1.5">
+          {entry.kind === "Concept" ? "Try it yourself" : "How to check it"}
+        </h3>
         <p className="text-[15px] text-ink-2 leading-relaxed">{entry.check}</p>
       </div>
 

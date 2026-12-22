@@ -1,4 +1,4 @@
-export type EntryKind = "Workflow" | "Pattern" | "Algorithm" | "Checklist";
+export type EntryKind = "Workflow" | "Pattern" | "Algorithm" | "Checklist" | "Concept";
 
 export type Figure =
   | { type: "flow"; caption: string; steps: { label: string; note: string }[] }
@@ -21,7 +21,7 @@ export interface HandbookEntry {
   steps: { title: string; text: string }[];
   code?: { label: string; lines: string[] };
   table?: { head: string[]; rows: string[][] };
-  /** A test that proves the entry was applied correctly. */
+  /** A test that proves the entry was applied correctly, or for a Concept, something to try. */
   check: string;
   pitfalls?: string[];
   links?: { label: string; href: string }[];
