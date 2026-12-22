@@ -15,7 +15,7 @@ Open http://localhost:3000/sovichet-hong/
 
 ## Edit it
 
-- `src/data/portfolio.ts`: profile, experience, projects, and the exported CV
+- `src/data/portfolio.ts`: profile, experience, projects, and the resume. After changing them, run `npm run cv` to rebuild the resume PDF (needs Google Chrome)
 - `src/data/handbook/`: handbook guides, one file each
 
 Everything here is public. Keep employer systems, hosts, partner names, and personal contact details out of it.

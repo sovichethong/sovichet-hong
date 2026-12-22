@@ -17,7 +17,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Hidden on screen; the only content rendered when exporting/printing CV to PDF.
+// Hidden on screen; `npm run cv` prints it to the resume PDF. Run that after changing CV text.
 export default function PrintCV() {
   const skillGroups = STACK_LAYERS.filter((l) => !l.muted && !l.highlight);
   const pageOneExperiences = EXPERIENCES.slice(0, 3);
@@ -64,7 +64,7 @@ export default function PrintCV() {
                     LinkedIn
                   </dt>
                   <dd className="text-[8pt] font-medium text-accent-text break-words">
-                    {PROFILE.linkedinHandle}
+                    <a href={PROFILE.linkedinUrl}>{PROFILE.linkedinHandle}</a>
                   </dd>
                 </div>
                 <div>
@@ -72,7 +72,7 @@ export default function PrintCV() {
                     Portfolio
                   </dt>
                   <dd className="text-[8pt] font-medium text-accent-text break-words">
-                    {SITE_URL.replace("https://", "")}
+                    <a href={SITE_URL}>{SITE_URL.replace("https://", "")}</a>
                   </dd>
                 </div>
               </dl>

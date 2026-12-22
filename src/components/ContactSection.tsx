@@ -1,4 +1,4 @@
-import ExportCvButton from "@/components/ExportCvButton";
+import ResumeLink from "@/components/ResumeLink";
 import { PROFILE } from "@/data/portfolio";
 
 const CHANNELS = [
@@ -37,7 +37,7 @@ export default function ContactSection() {
               >
                 Message on LinkedIn
               </a>
-              <ExportCvButton className="key-secondary inline-flex items-center justify-center whitespace-nowrap" />
+              <ResumeLink className="key-secondary inline-flex items-center justify-center whitespace-nowrap" />
             </div>
           </div>
 

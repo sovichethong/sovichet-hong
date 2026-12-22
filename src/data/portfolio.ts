@@ -46,6 +46,7 @@ export interface StackLayer {
 
 // The repo name is the base path on GitHub Pages; next.config.ts reads the same value.
 export const BASE_PATH = "/sovichet-hong";
+export const RESUME_FILE = "Hong-Sovichet-Resume.pdf";
 export const SITE_URL = `https://sovichethong.github.io${BASE_PATH}`;
 
 export const PROFILE = {

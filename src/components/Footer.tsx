@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ExportCvButton from "@/components/ExportCvButton";
+import ResumeLink from "@/components/ResumeLink";
 import { PROFILE } from "@/data/portfolio";
 
 const LINKS = [
@@ -40,7 +40,7 @@ export default function Footer() {
             >
               LinkedIn
             </a>
-            <ExportCvButton className={`${LINK_CLASS} text-left`}>Resume</ExportCvButton>
+            <ResumeLink className={LINK_CLASS}>Resume</ResumeLink>
           </nav>
         </div>
 
