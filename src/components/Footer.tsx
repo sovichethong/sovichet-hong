@@ -24,19 +24,19 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <p className="font-sans text-base text-ink-2 leading-relaxed">
+            <p className="font-sans text-[17px] text-ink-2 leading-relaxed">
               Backend Systems built for reliability and trust.
             </p>
 
             <nav
               aria-label="Footer"
-              className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium text-ink"
+              className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] font-medium text-ink"
             >
               {LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded"
+                  className="py-2.5 underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded"
                 >
                   {link.label}
                 </Link>
@@ -45,17 +45,17 @@ export default function Footer() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded"
+                className="py-2.5 underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded"
               >
                 LinkedIn
               </a>
-              <ExportCvButton className="underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded">
+              <ExportCvButton className="py-2.5 underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded">
                 Resume
               </ExportCvButton>
             </nav>
           </div>
 
-          <div className="lg:col-span-3 lg:text-right text-xs text-muted">
+          <div className="lg:col-span-3 lg:text-right text-sm text-muted">
             © {new Date().getFullYear()} {PROFILE.name}
           </div>
         </div>

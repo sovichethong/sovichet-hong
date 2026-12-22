@@ -5,10 +5,10 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="band-dusk relative scroll-mt-16 py-24 sm:py-28 lg:py-32 px-5 sm:px-8"
+      className="band-dusk relative scroll-mt-16 py-16 sm:py-24 lg:py-28 px-5 sm:px-8"
     >
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.08] text-ink mb-10 sm:mb-12">
+        <h2 className="font-display text-4xl sm:text-[44px] lg:text-[52px] font-medium leading-[1.08] text-ink mb-10 sm:mb-12">
           How I build services
         </h2>
 
@@ -25,7 +25,7 @@ export default function SkillsSection() {
               className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-baseline"
             >
               <p
-                className={`lg:col-span-4 font-display text-base font-medium ${
+                className={`lg:col-span-4 font-display text-xl font-medium ${
                   group.highlight ? "text-accent-text" : "text-ink"
                 }`}
               >
@@ -35,7 +35,7 @@ export default function SkillsSection() {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className={`font-sans text-sm px-3 py-1 rounded-[4px] border ${
+                    className={`font-sans text-[15px] px-3 py-1 rounded-[4px] border ${
                       group.highlight
                         ? "bg-accent-soft border-accent-text/35 text-ink font-medium"
                         : group.muted

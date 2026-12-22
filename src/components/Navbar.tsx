@@ -104,12 +104,12 @@ export default function Navbar() {
           <Link
             href={hrefFor("#top")}
             onClick={(e) => scrollToHref(e, "#top")}
-            className="font-display text-[19px] text-ink rounded"
+            className="font-display text-[19px] text-ink whitespace-nowrap rounded"
           >
             Hong Sovichet
           </Link>
 
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden md:flex items-center gap-4 lg:gap-7">
             {NAV_LINKS.map((link) => {
               const isActive = onHome ? activeId === link.id : link.id === "handbook";
               return (
@@ -118,7 +118,7 @@ export default function Navbar() {
                   href={hrefFor(link.href)}
                   onClick={(e) => scrollToHref(e, link.href)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-sm transition-colors duration-150 ${
+                  className={`text-[15px] transition-colors duration-150 ${
                     isActive
                       ? "text-accent-text font-medium"
                       : "text-muted hover:text-ink"
@@ -132,7 +132,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             {inHandbook && (
-              <SearchButton className="inline-flex items-center gap-2 font-sans text-sm font-medium px-3.5 py-1.5 tray-key cursor-pointer">
+              <SearchButton className="inline-flex items-center gap-2 font-sans text-[15px] font-medium px-3.5 py-1.5 tray-key cursor-pointer">
                 Search
               </SearchButton>
             )}
@@ -147,14 +147,14 @@ export default function Navbar() {
                 <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
               </svg>
             </a>
-            <ExportCvButton className="hidden md:inline-flex items-center font-sans text-sm font-medium px-3.5 py-1.5 tray-key">
+            <ExportCvButton className="hidden md:inline-flex items-center font-sans text-[15px] font-medium px-3.5 py-1.5 tray-key">
               Resume
             </ExportCvButton>
 
             <button
               type="button"
               onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5"
+              className="md:hidden flex flex-col justify-center items-center w-11 h-11 -mr-2 gap-1.5"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -208,7 +208,7 @@ export default function Navbar() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-ink transition-colors"
+                className="text-[15px] text-muted hover:text-ink transition-colors"
               >
                 LinkedIn
               </a>

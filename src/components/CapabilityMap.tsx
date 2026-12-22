@@ -6,19 +6,20 @@ export default function CapabilityMap() {
       {CAPABILITIES.map((cap) => (
         <li key={cap.id} className="py-8 sm:py-10 border-b border-rule min-w-0">
           <div className="flex items-baseline gap-4 mb-3">
-            <span className="font-display text-sm font-medium text-accent-text tabular-nums">
+            <span className="font-display text-[15px] font-medium text-accent-text tabular-nums">
               {cap.index}
             </span>
-            <p className="font-sans text-sm text-muted">{cap.label}</p>
+            <p className="font-sans text-[15px] text-muted">{cap.label}</p>
           </div>
-          <h3 className="font-display text-xl sm:text-2xl font-medium text-ink mb-3">
+          <h3 className="font-display text-2xl sm:text-[28px] leading-tight font-medium text-ink mb-3">
             {cap.title}
           </h3>
-          <p className="text-[15px] text-ink-2 leading-relaxed mb-5 max-w-[52ch]">{cap.detail}</p>
+          {/* The list below says the same in more detail, so phones skip this. */}
+          <p className="hidden sm:block text-[17px] text-ink-2 leading-relaxed mb-5 max-w-[52ch]">{cap.detail}</p>
           <ul className="space-y-2.5">
             {cap.highlights.map((h) => (
-              <li key={h} className="flex gap-3.5 text-sm text-muted leading-relaxed">
-                <span className="mt-2.5 w-2 h-px bg-accent-text shrink-0" aria-hidden="true" />
+              <li key={h} className="flex gap-3.5 text-[15px] text-muted leading-relaxed">
+                <span className="mt-[0.8em] w-2 h-px bg-accent-text shrink-0" aria-hidden="true" />
                 <span>{h}</span>
               </li>
             ))}

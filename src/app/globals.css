@@ -326,7 +326,7 @@
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   box-shadow: var(--shadow-key-accent);
@@ -354,7 +354,7 @@
   background: var(--color-key-face);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1;
   box-shadow: var(--shadow-key);

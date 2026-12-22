@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import CodeGlyphWave from "@/components/motion/CodeGlyphWave";
 import { PROFILE } from "@/data/portfolio";
@@ -18,18 +17,6 @@ const STATS = [
 ];
 
 export default function HeroSection() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyLinkedin = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.linkedinUrl);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.open(PROFILE.linkedinUrl, "_blank", "noopener,noreferrer");
-    }
-  };
-
   return (
     <section className="hero-grid relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24 border-b border-rule bg-paper">
       <CodeGlyphWave className="absolute inset-0 w-full h-full pointer-events-none select-none" />
@@ -43,7 +30,7 @@ export default function HeroSection() {
             {PROFILE.heroSummary}
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 w-full sm:w-auto mb-7">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 w-full sm:w-auto">
             <a
               href="#projects"
               onClick={(e) => scrollToId(e, "#projects")}
@@ -61,23 +48,10 @@ export default function HeroSection() {
             </a>
             <Link
               href="/handbook/"
-              className="inline-flex items-center justify-center px-3 py-3 font-sans text-sm text-muted hover:text-ink underline decoration-rule-2 underline-offset-4 hover:decoration-accent-text transition-colors whitespace-nowrap rounded"
+              className="inline-flex items-center justify-center px-3 py-3 font-sans text-[17px] text-ink-2 hover:text-ink underline decoration-rule-2 underline-offset-4 hover:decoration-accent-text transition-colors whitespace-nowrap rounded"
             >
               Read the handbook
             </Link>
-          </div>
-
-          <div className="inline-flex items-center justify-between gap-3 max-w-full rounded-[7px] border border-rule-2 bg-key-face/90 backdrop-blur-md pl-3.5 pr-1.5 py-1.5 shadow-[var(--shadow-card)]">
-            <code className="font-mono text-xs text-ink-2 truncate">
-              {PROFILE.linkedinHandle}
-            </code>
-            <button
-              type="button"
-              onClick={handleCopyLinkedin}
-              className="shrink-0 font-sans text-xs font-medium px-2.5 py-1 rounded-[5px] border border-rule bg-paper-2 text-ink hover:border-accent hover:text-accent-deep transition-colors cursor-pointer"
-            >
-              {copied ? "Copied" : "Copy"}
-            </button>
           </div>
         </div>
 
@@ -87,8 +61,8 @@ export default function HeroSection() {
               key={s.label}
               className={idx > 0 ? "sm:border-l sm:border-rule sm:pl-6" : undefined}
             >
-              <p className="font-display text-lg sm:text-xl font-medium text-ink">{s.value}</p>
-              <p className="text-xs text-muted mt-0.5">{s.label}</p>
+              <p className="font-display text-[22px] lg:text-[28px] font-medium leading-tight text-ink">{s.value}</p>
+              <p className="text-sm text-muted mt-0.5">{s.label}</p>
             </div>
           ))}
         </div>

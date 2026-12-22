@@ -5,14 +5,14 @@ export default function HandbookSection() {
   return (
     <section
       id="handbook"
-      className="relative scroll-mt-16 py-24 sm:py-28 lg:py-32 px-5 sm:px-8 bg-paper-2"
+      className="relative scroll-mt-16 py-16 sm:py-24 lg:py-28 px-5 sm:px-8 bg-paper-2"
     >
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.08] text-ink mb-4">
+        <h2 className="font-display text-4xl sm:text-[44px] lg:text-[52px] font-medium leading-[1.08] text-ink mb-4">
           Handbook
         </h2>
-        <p className="text-base text-ink-2 leading-relaxed max-w-[52ch] mb-12 sm:mb-14">
-          How I approach the problems that come up again and again. Every entry ends with a way to
+        <p className="text-[17px] text-ink-2 leading-relaxed max-w-[52ch] mb-8 sm:mb-12">
+          How I approach the problems that come up again and again. Every topic ends with a way to
           check the result.
         </p>
 
@@ -21,16 +21,16 @@ export default function HandbookSection() {
             <Link
               key={guide.slug}
               href={`/handbook/${guide.slug}/`}
-              className="py-6 sm:py-7 rounded-[6px] grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-baseline group"
+              className="py-4 sm:py-7 rounded-[6px] grid grid-cols-[1fr_auto] lg:grid-cols-12 gap-3 lg:gap-6 items-baseline group"
             >
-              <h3 className="lg:col-span-4 font-display text-lg sm:text-xl font-medium text-ink group-hover:text-accent-text transition-colors">
+              <h3 className="lg:col-span-4 font-display text-[22px] sm:text-2xl font-medium text-ink group-hover:text-accent-text transition-colors">
                 {guide.title}
               </h3>
-              <p className="lg:col-span-6 text-sm sm:text-[15px] text-ink-2 leading-relaxed">
+              <p className="hidden sm:block max-lg:order-last max-lg:col-span-2 lg:col-span-6 text-base sm:text-[17px] text-ink-2 leading-relaxed">
                 {guide.summary}
               </p>
-              <span className="lg:col-span-2 lg:text-right text-sm text-muted tabular-nums">
-                {guide.entries.length} entries
+              <span className="lg:col-span-2 lg:text-right text-[15px] text-muted tabular-nums">
+                {guide.entries.length} topics
               </span>
             </Link>
           ))}
