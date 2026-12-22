@@ -31,5 +31,7 @@ export interface Guide {
   slug: string;
   title: string;
   summary: string;
+  /** The three topics to read first, in order. */
+  readFirst: [string, string, string];
   entries: HandbookEntry[];
 }

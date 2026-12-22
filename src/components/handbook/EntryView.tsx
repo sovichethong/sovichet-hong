@@ -1,114 +1,131 @@
-import CopyButton from "@/components/handbook/CopyButton";
+import CodeBlock from "@/components/handbook/CodeBlock";
 import EntryFigure from "@/components/handbook/EntryFigure";
-import type { HandbookEntry } from "@/data/handbook/types";
+import type { EntryKind, HandbookEntry } from "@/data/handbook/types";
+
+const STEPS_HEADING: Record<EntryKind, string> = {
+  Workflow: "Step by step",
+  Pattern: "How to do it",
+  Algorithm: "Step by step",
+  Checklist: "What to check",
+  Concept: "How it works",
+};
+
+const HEADING = "font-display text-[26px] sm:text-[28px] font-medium leading-tight text-ink mb-5 break-after-avoid";
 
 export default function EntryView({ entry }: { entry: HandbookEntry }) {
   return (
-    <article id={entry.id} className="scroll-mt-20 py-14 sm:py-16 border-t border-rule first:border-t-0 first:pt-0">
-      <p className="text-sm font-medium text-accent-text mb-2">{entry.kind}</p>
-      <h2 className="font-display text-[28px] sm:text-4xl font-medium leading-[1.12] text-ink mb-3">
-        {entry.title}
-      </h2>
-      <p className="text-base text-muted leading-relaxed max-w-[62ch]">{entry.context}</p>
-      <p className="mt-6 rounded-[var(--radius-input)] bg-accent-wash px-5 py-4 font-display text-xl leading-snug text-accent-deep">
+    <article>
+      <h1 className="font-display text-[38px] sm:text-[52px] leading-[1.06] text-ink mb-5">{entry.title}</h1>
+      <p className="text-lg sm:text-xl text-ink-2 leading-relaxed">{entry.context}</p>
+
+      <p className="rule-plate mt-8 px-6 py-7 sm:px-9 sm:py-9 font-display text-[26px] sm:text-[34px] leading-[1.22] text-balance">
         {entry.rule}
       </p>
 
       {entry.figure && <EntryFigure figure={entry.figure} />}
 
-      <ol className="mt-8 divide-y divide-rule border-y border-rule">
-        {entry.steps.map((step, i) => (
-          <li key={step.title} className="py-4 grid grid-cols-[1.5rem_1fr] sm:grid-cols-[1.5rem_12rem_1fr] gap-x-3 gap-y-1">
-            <span className="text-sm leading-6 text-muted tabular-nums">{i + 1}</span>
-            <span className="text-[15px] leading-6 font-medium text-ink">{step.title}</span>
-            <span className="col-start-2 sm:col-start-3 text-[15px] leading-6 text-ink-2 [overflow-wrap:anywhere]">
-              {step.text}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <section className="mt-14">
+        <h2 className={HEADING}>{STEPS_HEADING[entry.kind]}</h2>
+        <ol>
+          {entry.steps.map((step, i) => (
+            <li key={step.title} className="group relative grid grid-cols-[2rem_1fr] gap-x-4 pb-7 last:pb-0 break-inside-avoid">
+              {/* The line joins the numbers, so the order is visible at a glance. */}
+              <span
+                aria-hidden="true"
+                className="absolute left-4 top-9 bottom-1 w-px bg-rule-2 group-last:hidden"
+              />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-wash text-[15px] font-medium text-accent-deep tabular-nums">
+                {i + 1}
+              </span>
+              <div className="pt-0.5">
+                <h3 className="font-sans text-[17px] leading-7 font-semibold tracking-normal text-ink">{step.title}</h3>
+                <p className="text-[17px] leading-[1.65] text-ink-2 [overflow-wrap:anywhere]">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {entry.code && (
-        <figure className="mt-8 rounded-[var(--radius-input)] bg-graphite text-graphite-ink overflow-hidden break-inside-avoid">
-          <figcaption className="px-4 py-2.5 border-b border-graphite-rule bg-graphite-2 flex items-center justify-between gap-3">
-            <span className="font-mono text-xs text-graphite-ink-2">{entry.code.label}</span>
-            <CopyButton text={entry.code.lines.join("\n")} />
-          </figcaption>
-          {/* Focusable so keyboard users can scroll long lines. */}
-          <pre
-            tabIndex={0}
-            role="region"
-            aria-label={`Code: ${entry.code.label}`}
-            className="px-4 py-4 font-mono text-[13px] leading-[1.7] overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent-light focus-visible:-outline-offset-2"
-          >
-            <code>{entry.code.lines.join("\n")}</code>
-          </pre>
-        </figure>
+        <section className="mt-14">
+          <h2 className={HEADING}>Example</h2>
+          <CodeBlock {...entry.code} />
+        </section>
       )}
 
       {entry.table && (
-        <table className="mt-8 w-full text-left text-sm sm:text-[15px] leading-snug">
-          <thead>
-            <tr className="border-b border-rule-2">
-              {entry.table.head.map((h) => (
-                <th key={h} scope="col" className="py-2.5 pr-4 last:pr-0 font-medium text-muted text-sm">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {entry.table.rows.map((row) => (
-              <tr key={row[0]} className="border-b border-rule align-top">
-                {row.map((cell, i) => (
-                  <td
-                    key={i}
-                    className={`py-3 pr-4 last:pr-0 [overflow-wrap:anywhere] ${i === 0 ? "text-ink font-medium" : "text-ink-2"}`}
+        <section className="mt-14">
+          <h2 className={HEADING}>At a glance</h2>
+          <table className="w-full text-left text-[15px] sm:text-base leading-snug">
+            <thead>
+              <tr>
+                {entry.table.head.map((h) => (
+                  <th
+                    key={h}
+                    scope="col"
+                    className="bg-paper-2 px-3 sm:px-4 py-3 font-medium text-sm text-ink-2 first:rounded-l-[var(--radius-input)] last:rounded-r-[var(--radius-input)]"
                   >
-                    {cell}
-                  </td>
+                    {h}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {entry.table.rows.map((row) => (
+                <tr key={row[0]} className="border-b border-rule last:border-b-0 align-top">
+                  {row.map((cell, i) => (
+                    <td
+                      key={i}
+                      className={`px-3 sm:px-4 py-3.5 [overflow-wrap:anywhere] ${i === 0 ? "text-ink font-medium" : "text-ink-2"}`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       )}
 
-      <div className="cut-panel mt-8 px-5 py-5 sm:px-6 break-inside-avoid">
-        <h3 className="font-display text-lg font-medium text-ink mb-1.5">
+      <section className="mt-14 rounded-[var(--radius-card)] bg-accent-wash px-6 py-6 sm:px-8 sm:py-7 break-inside-avoid">
+        <h2 className="font-display text-[22px] font-medium leading-tight text-accent-deep mb-2.5">
           {entry.kind === "Concept" ? "Try it yourself" : "How to check it"}
-        </h3>
-        <p className="text-[15px] text-ink-2 leading-relaxed">{entry.check}</p>
-      </div>
+        </h2>
+        <p className="text-[17px] text-ink leading-[1.65]">{entry.check}</p>
+      </section>
 
       {entry.pitfalls && (
-        <div className="mt-8">
-          <h3 className="font-display text-lg font-medium text-ink mb-2.5">Watch out for</h3>
-          <ul className="space-y-2.5">
+        <section className="mt-5 rounded-[var(--radius-card)] bg-warn-wash px-6 py-6 sm:px-8 sm:py-7 break-inside-avoid">
+          <h2 className="font-display text-[22px] font-medium leading-tight text-warn-ink mb-3">Watch out for</h2>
+          <ul className="space-y-3 list-disc pl-5 marker:text-warn-ink">
             {entry.pitfalls.map((p) => (
-              <li key={p} className="flex gap-3.5 text-[15px] text-ink-2 leading-relaxed">
-                <span className="mt-3 w-2 h-px bg-accent-text shrink-0" aria-hidden="true" />
-                <span>{p}</span>
+              <li key={p} className="pl-1 text-[17px] text-ink leading-[1.6]">
+                {p}
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
 
       {entry.links && (
-        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {entry.links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted underline decoration-rule-2 underline-offset-4 hover:text-accent-text hover:decoration-accent-text transition-colors rounded"
-            >
-              {l.label}
-            </a>
-          ))}
-        </p>
+        <section className="mt-10">
+          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink mb-2">Read more</h2>
+          <ul className="space-y-1.5">
+            {entry.links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base text-accent-text underline decoration-rule-2 underline-offset-4 hover:decoration-accent-text transition-colors rounded"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </article>
   );

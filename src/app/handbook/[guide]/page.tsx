@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import EntryView from "@/components/handbook/EntryView";
-import GuideContents from "@/components/handbook/GuideContents";
+import ReadingPath from "@/components/handbook/ReadingPath";
 import { GUIDES } from "@/data/handbook";
 import { SITE_URL } from "@/data/portfolio";
 
@@ -41,39 +40,33 @@ export default async function GuidePage({ params }: Props) {
     <div className="min-h-dvh bg-paper text-ink">
       <Navbar />
       <main>
-        <header className="hero-grid pt-28 sm:pt-36 pb-12 sm:pb-16 px-5 sm:px-8 border-b border-rule">
+        <header className="hero-grid pt-28 sm:pt-36 px-5 sm:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/handbook/"
-              className="no-print text-sm text-muted underline decoration-rule-2 underline-offset-4 hover:text-accent-text transition-colors rounded"
-            >
-              All guides
-            </Link>
-            <h1 className="mt-5 font-display text-[40px] sm:text-6xl leading-[1.04] text-ink mb-5 max-w-[18ch]">
-              {guide.title}
-            </h1>
-            <p className="text-lg text-ink-2 leading-relaxed max-w-[58ch]">{guide.summary}</p>
+            <nav aria-label="Breadcrumb" className="no-print text-[15px] text-muted">
+              <Link href="/handbook/" className="hover:text-accent-text transition-colors rounded">
+                Handbook
+              </Link>
+            </nav>
+            <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 lg:items-end">
+              <h1 className="lg:col-span-7 font-display text-[44px] sm:text-[64px] leading-[1.02] text-ink">
+                {guide.title}
+              </h1>
+              <p className="lg:col-span-5 text-lg text-ink-2 leading-relaxed">{guide.summary}</p>
+            </div>
           </div>
         </header>
 
-        <div className="max-w-[76rem] mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-3">
-            <GuideContents entries={guide.entries.map(({ id, title }) => ({ id, title }))} />
-          </div>
-          <div className="lg:col-span-9 min-w-0">
-            {guide.entries.map((entry) => (
-              <EntryView key={entry.id} entry={entry} />
-            ))}
-            <p className="no-print border-t border-rule pt-8 text-sm text-muted">
-              Next guide:{" "}
-              <Link
-                href={`/handbook/${next.slug}/`}
-                className="font-medium text-ink underline decoration-rule-2 underline-offset-4 hover:text-accent-text transition-colors rounded"
-              >
-                {next.title}
-              </Link>
-            </p>
-          </div>
+        <div className="max-w-[76rem] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-24">
+          <ReadingPath guide={guide} />
+          <p className="no-print mt-12 text-base text-muted">
+            Next guide:{" "}
+            <Link
+              href={`/handbook/${next.slug}/`}
+              className="font-medium text-ink underline decoration-rule-2 underline-offset-4 hover:text-accent-text transition-colors rounded"
+            >
+              {next.title}
+            </Link>
+          </p>
         </div>
       </main>
       <Footer />

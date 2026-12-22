@@ -62,6 +62,10 @@
   /* Dusk warm apricot signal  */
   --color-accent-2: oklch(82% 0.095 65);
 
+  /* Warnings in the handbook */
+  --color-warn-wash: oklch(96% 0.032 75);
+  --color-warn-ink: oklch(44% 0.1 55);
+
   /* Liquid glass surfaces (light mode) */
   --glass-light: oklch(99.5% 0.003 250 / 0.78);
   --glass-light-strong: oklch(99.2% 0.004 250 / 0.92);
@@ -131,6 +135,8 @@
   --color-accent-text: var(--color-accent-text);
   --color-accent-soft: var(--color-accent-soft);
   --color-shade: var(--color-shade);
+  --color-warn-wash: var(--color-warn-wash);
+  --color-warn-ink: var(--color-warn-ink);
 }
 
 /* Dusk graphite contrast band: re-points the paper tokens so any section inside reads dark */
@@ -165,6 +171,10 @@
   html {
     background-color: var(--color-paper);
     overflow-x: clip;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
@@ -290,6 +300,20 @@
 @supports (corner-shape: bevel) {
   .cut-panel {
     border-radius: var(--cut-l) 5px var(--cut-l) 5px;
+    corner-shape: bevel round bevel round;
+  }
+}
+
+/* The one loud element on a handbook page: the sentence to remember. */
+@utility rule-plate {
+  border-radius: var(--radius-card);
+  background: var(--color-accent-deep);
+  color: var(--color-accent-ink);
+}
+
+@supports (corner-shape: bevel) {
+  .rule-plate {
+    border-radius: 24px 6px 24px 6px;
     corner-shape: bevel round bevel round;
   }
 }

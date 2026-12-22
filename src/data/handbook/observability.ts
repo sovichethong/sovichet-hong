@@ -5,6 +5,7 @@ export const OBSERVABILITY: Guide = {
   title: "Observability",
   summary:
     "Knowing what a running system is doing, and finding the fault without guessing. Examples use Spring Boot, Prometheus, and PostgreSQL.",
+  readFirst: ["trace-request", "safe-logs", "alert-symptoms"],
   entries: [
     {
       id: "trace-request",

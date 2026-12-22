@@ -5,6 +5,7 @@ export const CRYPTOGRAPHY_THEORY: Guide = {
   title: "How cryptography works",
   summary:
     "The ideas behind the tools, in plain words. The numbers are small enough to follow by hand, and most examples are short Python you can run.",
+  readFirst: ["four-promises", "how-hashing-works", "one-shared-key"],
   entries: [
     {
       id: "four-promises",

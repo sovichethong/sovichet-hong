@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import ExportCvButton from "@/components/ExportCvButton";
+import HandbookSearch, { SearchButton } from "@/components/handbook/HandbookSearch";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
@@ -72,6 +73,7 @@ export default function Navbar() {
 
   const pathname = usePathname();
   const onHome = pathname === "/";
+  const inHandbook = pathname.startsWith("/handbook");
   // Off the home page, section links are plain links back to "/#section".
   const hrefFor = (href: string) =>
     onHome || !href.startsWith("#") ? href : href === "#top" ? "/" : `/${href}`;
@@ -129,6 +131,11 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
+            {inHandbook && (
+              <SearchButton className="inline-flex items-center gap-2 font-sans text-sm font-medium px-3.5 py-1.5 tray-key cursor-pointer">
+                Search
+              </SearchButton>
+            )}
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
@@ -167,6 +174,8 @@ export default function Navbar() {
           </div>
         </nav>
       </header>
+
+      {inHandbook && <HandbookSearch />}
 
       <AnimatePresence>
         {isOpen && (
