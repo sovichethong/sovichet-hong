@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import GlyphStack from "@/components/motion/GlyphStack";
+import GlyphShapes from "@/components/motion/GlyphShapes";
 import { PROFILE } from "@/data/portfolio";
 
 function scrollToId(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
@@ -20,7 +20,7 @@ export default function HeroSection() {
   return (
     <section className="hero-grid relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24 border-b border-rule bg-paper">
       <div className="relative z-10 max-w-[76rem] mx-auto w-full px-5 sm:px-8">
-        <GlyphStack className="hidden lg:block absolute right-8 -top-[88px] w-[34%] xl:w-[38%] h-[400px] pointer-events-none select-none" />
+        <GlyphShapes className="hidden lg:block absolute right-8 -top-[56px] w-[34%] xl:w-[36%] h-[340px] pointer-events-none select-none" />
         <div className="max-w-2xl">
           <h1 className="font-display text-[52px] sm:text-7xl lg:text-[84px] font-normal leading-[0.98] text-ink mb-6">
             {PROFILE.name}

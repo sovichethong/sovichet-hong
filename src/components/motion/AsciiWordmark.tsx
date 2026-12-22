@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { GLYPH_RAMP } from "@/components/motion/GlyphStack";
+import { GLYPH_RAMP } from "@/components/motion/GlyphShapes";
 
 /** A word as wide as its container, drawn in code symbols, with a band of light crossing it. */
 export default function AsciiWordmark({ text, className }: { text: string; className?: string }) {
@@ -32,10 +32,11 @@ export default function AsciiWordmark({ text, className }: { text: string; class
     let lastFrame = 0;
 
     const buildMask = () => {
-      // Thin serifs vanish at phone size, so phones get finer symbols and the bold sans.
+      // About 24 rows of symbols keep the letters readable at any size.
+      cellH = Math.min(8.5, Math.max(2.2, height / 24));
+      cellW = cellH * 0.65;
+      // Thin serifs vanish at phone size, so phones get the bold sans.
       const small = width < 640;
-      cellW = small ? 2.8 : 5.5;
-      cellH = small ? 4.3 : 8.5;
       cols = Math.floor(width / cellW);
       rows = Math.floor(height / cellH);
       const off = document.createElement("canvas");
@@ -56,7 +57,7 @@ export default function AsciiWordmark({ text, className }: { text: string; class
 
     const draw = (ms: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.font = `500 ${cellH + 0.5}px ${codeFont}`;
+      ctx.font = `600 ${cellH * 1.1}px ${codeFont}`;
       ctx.textBaseline = "top";
       const band = ((ms / 6500) % 1.5) - 0.25;
 
@@ -65,7 +66,7 @@ export default function AsciiWordmark({ text, className }: { text: string; class
           const cover = mask[(r * cols + c) * 4 + 3] / 255;
           if (cover < 0.2) continue;
           const light = Math.max(0, 1 - Math.abs(c / cols - (r / rows) * 0.12 - band) / 0.14);
-          const tone = Math.min(1, cover * (0.62 + 0.38 * light));
+          const tone = Math.min(1, cover * (0.72 + 0.28 * light));
           ctx.fillStyle = colors[Math.min(2, Math.floor(tone * 3))];
           ctx.fillText(GLYPH_RAMP[Math.round(tone * (GLYPH_RAMP.length - 1))], c * cellW, r * cellH);
         }
