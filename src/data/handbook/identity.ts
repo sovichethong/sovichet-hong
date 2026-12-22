@@ -5,6 +5,7 @@ export const IDENTITY: Guide = {
   title: "Identity and API access",
   summary:
     "Signing people in, passing identity between systems, and deciding who may touch a record. Examples use WSO2 Identity Server, WSO2 API Manager, and Spring Boot.",
+  roadmap: "Know who is calling and what they may do.",
   readFirst: ["three-checks", "sign-in-pkce", "verify-token"],
   entries: [
     {

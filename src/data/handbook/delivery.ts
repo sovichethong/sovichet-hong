@@ -5,6 +5,7 @@ export const DELIVERY: Guide = {
   title: "Delivery and operations",
   summary:
     "Getting a change to production without surprises, and finding the fault when one happens. Examples use GitLab CI, Kubernetes, and Spring Boot.",
+  roadmap: "Release safely, and recover when a release fails.",
   readFirst: ["pipeline-gates", "one-image", "health-and-shutdown"],
   entries: [
     {

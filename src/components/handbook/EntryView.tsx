@@ -10,22 +10,29 @@ const STEPS_HEADING: Record<EntryKind, string> = {
   Concept: "How it works",
 };
 
-const HEADING = "font-display text-[26px] sm:text-[28px] font-medium leading-tight text-ink mb-5 break-after-avoid";
+const HEADING = "font-display text-[24px] sm:text-[26px] font-medium leading-tight text-ink mb-5 break-after-avoid";
 
 export default function EntryView({ entry }: { entry: HandbookEntry }) {
   return (
-    <article>
-      <h1 className="font-display text-[38px] sm:text-[52px] leading-[1.06] text-ink mb-5">{entry.title}</h1>
+    // The top padding is part of the scroll target, so the title lands below the menu and the topic bar.
+    <article
+      id={entry.id}
+      aria-labelledby={`${entry.id}-title`}
+      className="scroll-mt-20 lg:scroll-mt-10 border-t border-rule first:border-t-0 pt-14 pb-16 lg:pt-20 lg:pb-24"
+    >
+      <h2 id={`${entry.id}-title`} className="font-display text-[34px] sm:text-[44px] leading-[1.08] text-ink mb-5">
+        {entry.title}
+      </h2>
       <p className="text-lg sm:text-xl text-ink-2 leading-relaxed">{entry.context}</p>
 
-      <p className="rule-plate mt-8 px-6 py-7 sm:px-9 sm:py-9 font-display text-[26px] sm:text-[34px] leading-[1.22] text-balance">
+      <p className="rule-plate mt-7 px-6 py-5 sm:px-8 sm:py-6 font-display text-[22px] sm:text-[26px] leading-[1.3] text-balance">
         {entry.rule}
       </p>
 
       {entry.figure && <EntryFigure figure={entry.figure} />}
 
-      <section className="mt-14">
-        <h2 className={HEADING}>{STEPS_HEADING[entry.kind]}</h2>
+      <section className="mt-11">
+        <h3 className={HEADING}>{STEPS_HEADING[entry.kind]}</h3>
         <ol>
           {entry.steps.map((step, i) => (
             <li key={step.title} className="group relative grid grid-cols-[2rem_1fr] gap-x-4 pb-7 last:pb-0 break-inside-avoid">
@@ -38,7 +45,7 @@ export default function EntryView({ entry }: { entry: HandbookEntry }) {
                 {i + 1}
               </span>
               <div className="pt-0.5">
-                <h3 className="font-sans text-[17px] leading-7 font-semibold tracking-normal text-ink">{step.title}</h3>
+                <h4 className="font-sans text-[17px] leading-7 font-semibold tracking-normal text-ink">{step.title}</h4>
                 <p className="text-[17px] leading-[1.65] text-ink-2 [overflow-wrap:anywhere]">{step.text}</p>
               </div>
             </li>
@@ -47,15 +54,15 @@ export default function EntryView({ entry }: { entry: HandbookEntry }) {
       </section>
 
       {entry.code && (
-        <section className="mt-14">
-          <h2 className={HEADING}>Example</h2>
+        <section className="mt-11">
+          <h3 className={HEADING}>Example</h3>
           <CodeBlock {...entry.code} />
         </section>
       )}
 
       {entry.table && (
-        <section className="mt-14">
-          <h2 className={HEADING}>At a glance</h2>
+        <section className="mt-11">
+          <h3 className={HEADING}>At a glance</h3>
           <table className="w-full text-left text-[15px] sm:text-base leading-snug">
             <thead>
               <tr>
@@ -88,16 +95,16 @@ export default function EntryView({ entry }: { entry: HandbookEntry }) {
         </section>
       )}
 
-      <section className="mt-14 rounded-[var(--radius-card)] bg-accent-wash px-6 py-6 sm:px-8 sm:py-7 break-inside-avoid">
-        <h2 className="font-display text-[22px] font-medium leading-tight text-accent-deep mb-2.5">
+      <section className="mt-11 rounded-[var(--radius-card)] bg-accent-wash px-6 py-6 sm:px-8 sm:py-7 break-inside-avoid">
+        <h3 className="font-display text-[22px] font-medium leading-tight text-accent-deep mb-2.5">
           {entry.kind === "Concept" ? "Try it yourself" : "How to check it"}
-        </h2>
+        </h3>
         <p className="text-[17px] text-ink leading-[1.65]">{entry.check}</p>
       </section>
 
       {entry.pitfalls && (
         <section className="mt-5 rounded-[var(--radius-card)] bg-warn-wash px-6 py-6 sm:px-8 sm:py-7 break-inside-avoid">
-          <h2 className="font-display text-[22px] font-medium leading-tight text-warn-ink mb-3">Watch out for</h2>
+          <h3 className="font-display text-[22px] font-medium leading-tight text-warn-ink mb-3">Watch out for</h3>
           <ul className="space-y-3 list-disc pl-5 marker:text-warn-ink">
             {entry.pitfalls.map((p) => (
               <li key={p} className="pl-1 text-[17px] text-ink leading-[1.6]">
@@ -110,7 +117,7 @@ export default function EntryView({ entry }: { entry: HandbookEntry }) {
 
       {entry.links && (
         <section className="mt-10">
-          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink mb-2">Read more</h2>
+          <h3 className="font-sans text-[15px] font-semibold tracking-normal text-ink mb-2">Read more</h3>
           <ul className="space-y-1.5">
             {entry.links.map((l) => (
               <li key={l.href}>

@@ -31,7 +31,9 @@ export interface Guide {
   slug: string;
   title: string;
   summary: string;
-  /** The three topics to read first, in order. */
+  /** What this stage of the roadmap teaches. Leave out for optional guides. */
+  roadmap?: string;
+  /** The three topics that open the guide page, in order. */
   readFirst: [string, string, string];
   entries: HandbookEntry[];
 }

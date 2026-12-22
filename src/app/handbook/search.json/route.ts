@@ -16,7 +16,7 @@ const SUGGESTED = [
 export function GET() {
   const topics: SearchTopic[] = GUIDES.flatMap((g) =>
     g.entries.map((e) => ({
-      href: `/handbook/${g.slug}/${e.id}/`,
+      href: `/handbook/${g.slug}/#${e.id}`,
       guide: g.title,
       title: e.title,
       context: e.context,

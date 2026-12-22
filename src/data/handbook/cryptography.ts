@@ -5,6 +5,7 @@ export const CRYPTOGRAPHY: Guide = {
   title: "Cryptography in practice",
   summary:
     "Choosing the right tool, storing passwords, and changing keys without an outage. Examples use Java and Spring Security.",
+  roadmap: "Protect passwords, data, and keys.",
   readFirst: ["choose-the-tool", "store-passwords", "rotate-keys"],
   entries: [
     {

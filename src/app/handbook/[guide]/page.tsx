@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import ReadingPath from "@/components/handbook/ReadingPath";
+import EntryView from "@/components/handbook/EntryView";
+import GuideContents from "@/components/handbook/GuideContents";
 import { GUIDES } from "@/data/handbook";
 import { SITE_URL } from "@/data/portfolio";
 
@@ -56,17 +57,22 @@ export default async function GuidePage({ params }: Props) {
           </div>
         </header>
 
-        <div className="max-w-[76rem] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-24">
-          <ReadingPath guide={guide} />
-          <p className="no-print mt-12 text-base text-muted">
-            Next guide:{" "}
+        <div className="max-w-[76rem] mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-24 lg:grid lg:grid-cols-[15rem_minmax(0,46rem)] lg:gap-20">
+          <GuideContents title={guide.title} topics={guide.entries.map(({ id, title }) => ({ id, title }))} />
+          <div className="min-w-0">
+            {guide.entries.map((entry) => (
+              <EntryView key={entry.id} entry={entry} />
+            ))}
             <Link
               href={`/handbook/${next.slug}/`}
-              className="font-medium text-ink underline decoration-rule-2 underline-offset-4 hover:text-accent-text transition-colors rounded"
+              className="no-print group block rounded-[var(--radius-card)] bg-paper-2 hover:bg-paper-3 px-6 py-6 sm:px-8 transition-colors"
             >
-              {next.title}
+              <span className="block text-base text-muted">Next guide</span>
+              <span className="mt-1 block font-display text-[26px] leading-snug text-ink group-hover:text-accent-text transition-colors">
+                {next.title}
+              </span>
             </Link>
-          </p>
+          </div>
         </div>
       </main>
       <Footer />

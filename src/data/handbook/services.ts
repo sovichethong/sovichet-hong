@@ -5,6 +5,7 @@ export const SERVICES: Guide = {
   title: "Service patterns",
   summary:
     "Small designs that keep a backend correct when clients retry, networks fail, and rules pile up. Examples use Java and PostgreSQL.",
+  roadmap: "Handle retries, duplicates, and timeouts.",
   readFirst: ["timeouts-retries", "idempotent-write", "signed-request"],
   entries: [
     {
